@@ -2,8 +2,7 @@ class ApplegpuRuntime < Formula
   desc "Metal GPU runtime for Apple Silicon — run GPU workloads in Linux containers"
   homepage "https://github.com/mooreman11/applegpu-runtime"
   url "https://github.com/mooreman11/applegpu-runtime/archive/refs/tags/v0.8.0.tar.gz"
-  sha256 :no_check
-  version "0.8.0"
+  sha256 "804d1a2071b66c2de2a1bc3c6a62430e583787173347bc21a1d25e27953895e1"
   license "Apache-2.0"
 
   depends_on :macos
@@ -39,6 +38,11 @@ class ApplegpuRuntime < Formula
           import applegpu_runtime as gpu; gpu.init_backend()
           print((gpu.tensor([1,2,3], shape=[3]) + gpu.tensor([4,5,6], shape=[3])).to_list())
         "
+
+      Docker GPU access (no gpu-container needed):
+        docker run -v ~/.applegpu/runtime.sock:/var/run/applegpu.sock \\
+          -e APPLEGPU_SOCKET=/var/run/applegpu.sock \\
+          python:3.11-slim python3 -c "import applegpu_runtime as gpu; ..."
     EOS
   end
 
